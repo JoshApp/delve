@@ -225,10 +225,13 @@ function replay(tape: Tape, selftestEvery = 0): RunResult {
     if (process.env.DELVE_REPLAY_DEBUG && i >= 176 && i <= 182) {
       console.error(`[f${i}] intentDodge=${JSON.stringify(intent.dodge)} pendingDash=${JSON.stringify(peekDash())} canDodge=${canStartAction('dodge')} stamina=${getStamina().toFixed(1)}`);
     }
+    if (process.env.DELVE_REPLAY_DEBUG && i >= 985 && i <= 995) {
+      console.error(`[dash f${i}] dodge=${JSON.stringify(intent.dodge)} canDodge=${canStartAction('dodge')} pending=${JSON.stringify(peekDash())} stam=${getStamina().toFixed(0)}`);
+    }
     const cp = checkpoints.get(i);
     if (cp) {
       const d = Math.hypot(cp.x - camera.position.x, cp.z - camera.position.z);
-      if (process.env.DELVE_REPLAY_DEBUG && cp.ne !== undefined && i >= 280 && i <= 700) {
+      if (process.env.DELVE_REPLAY_DEBUG && cp.ne !== undefined && i >= 860 && i <= 1040) {
         let rne = 0, rex = 0, rez = 0;
         for (const en of currentLevel.enemies) { if (en.alive) { rne++; rex += en.position.x; rez += en.position.z; } }
         if (rne) { rex /= rne; rez /= rne; }
