@@ -7,6 +7,8 @@ import { showEndScreen } from '../ui/end-screen';
 import { getRunState, elapsedString, clearSave } from '../state/run-state';
 import { recordRunDeath, getRunDiscoveries } from '../state/meta-state';
 import { reportDeath } from '../net/delve-net';
+import { speakDeath } from '../broadcast/voice';
+import { recordDeath } from '../ai/player-profile';
 import { captureRunTape } from '../net/run-sync';
 import { DEV } from '../debug/dev';
 import { dumpInteractTrace } from '../debug/interact-trace';
@@ -139,6 +141,15 @@ export function triggerDeath() {
     runSeed: run?.startedAt ?? 0,
     killedBy: killingBlowLabel(),
   });
+  // Record the death into the behavioral profile BEFORE the voice reads it, so
+  // the deep's remark reflects this death too ("still feeding the fire"). Cheap,
+  // local, persisted — the cross-run memory's core. See src/ai/player-profile.ts.
+  recordDeath({ depth, kills, killedBy: killingBlowLabel() });
+  // The voice in the deep remarks on this death (PROTOTYPE, dev-only). Funnels
+  // to /api/ai — the local daemon shim in dev, a Cloudflare Worker in prod
+  // later. Best-effort + fire-and-forget: silent if nothing answers. See
+  // src/broadcast/voice.ts and server/voice-shim/.
+  speakDeath({ depth, kills, killedBy: killingBlowLabel() });
   // Funnel telemetry — where runs end + what kills (the bounce signal). No-op
   // until a telemetry endpoint is configured; no PII (just depth + cause).
   track('death', { depth, kills, killedBy: killingBlowLabel() });

@@ -14,8 +14,9 @@ import { openScreen, closeScreen, isScreenOpen } from './screen-manager';
 import { FONT_UI } from './theme';
 import { FONT_BLACK, FONT_SERIF } from './fonts';
 import { formatModifier } from './item-format';
-import { CARDS, dealCards, type CardSpec } from '../content/cards';
+import { CARDS, dealCards, type CardSpec, type CardCondition, type CardSynergy, type CardTrigger } from '../content/cards';
 import { grantCard, getHeldCards } from '../state/run-state';
+import { BUFFS } from '../content/buffs';
 
 const SCREEN_ID = 'card-reading';
 const BASE = import.meta.env.BASE_URL;

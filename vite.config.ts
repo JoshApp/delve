@@ -93,6 +93,12 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
+    // Dev-only: funnel the common AI seam to the local daemon shim
+    // (server/voice-shim). The game calls /api/ai; in prod the same path is
+    // the Cloudflare Worker. Run `npm run voice-shim` alongside `npm run dev`.
+    proxy: {
+      '/api/ai': 'http://localhost:8787',
+    },
   },
   build: {
     // 'hidden' = emit .map files (so a captured minified stack can be

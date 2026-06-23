@@ -32,7 +32,7 @@ import type { Observation } from '../harness/types';
 import { buildObservation } from '../harness/observation';
 import { decideIntent, probeIntent } from '../harness/pilot';
 import type { Intent } from '../harness/intent';
-import { NEUTRAL_INTENT, installBus, setIntent } from '../harness/intent';
+import { NEUTRAL_INTENT, installBus, releaseBus, setIntent } from '../harness/intent';
 import { TapeRecorder, tapeFrame, serializeTape, deserializeTape } from '../harness/tape';
 import { startRecording, stopRecording, recordedSteps, peekLastRunTape } from '../harness/run-recorder';
 
@@ -122,6 +122,11 @@ function driveSteps(
   // sim clock (not wall-clock) or the time-based timers (hit-pause, dodge
   // windows) would make replays diverge. The world is frozen here, so flipping
   // the global clock is safe.
+  // Take live control via the drive-by-wire bus ONLY now that a driver is
+  // actually stepping (idempotent). Installing eagerly at stepper-install would
+  // pin a NEUTRAL override over the touch/keyboard schemes every dev session —
+  // i.e. silently freeze live human input. thaw() releases it back.
+  installBus();
   setDeterministicClock(true);
   const ctx = fixedCtx();
   for (let k = 0; k < n; k++) {
@@ -208,9 +213,12 @@ export function installSimStepper(deps: SimStepperDeps): void {
   getCamera = deps.getCamera;
   getSeed = deps.getSeed;
   getSwing = deps.getSwing;
-  // Route control through the drive-by-wire bus so driven/replayed intents
-  // reach the sim through the same seam a thumb would.
-  installBus();
+  // NOTE: the drive-by-wire bus is installed LAZILY in driveSteps() — only when
+  // a driver actually steps the (frozen) sim — and released on thaw(). It must
+  // NOT be installed here: installSimStepper runs on every DEV page load, and an
+  // eager install pins a NEUTRAL move/look override over the live touch/keyboard
+  // schemes, silently freezing the player in dev (prod is unaffected — the whole
+  // stepper tree-shakes out).
 
   const api = {
     /** Names of the sim systems this stepper will run, in order. */
@@ -224,6 +232,7 @@ export function installSimStepper(deps: SimStepperDeps): void {
     /** Resume normal real-time play. */
     thaw() {
       setWorldFrozen(false);
+      releaseBus(); // hand input back to the live touch/keyboard schemes
       // Restore the clock to whatever live play uses (deterministic only when
       // the page is ?fixedstep=1) so resumed live play isn't left on a stuck
       // accumulated clock.

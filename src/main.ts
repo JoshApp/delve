@@ -14,6 +14,8 @@ import { warmupContent } from './content/warmup';
 import { initStatusVfxPool } from './effects/status-vfx';
 import { initNetwork, pushDisplayName } from './net/delve-net';
 import { initDeathFeed } from './net/death-feed';
+import { initAIRewards } from './ai/ai-rewards';
+import { initPlayerProfile } from './ai/player-profile';
 import { completePendingLink } from './net/account-link';
 import { initRunSync } from './net/run-sync';
 import { initTelemetry, track, setCrashContext, captureError, buildReport } from './telemetry/telemetry';
@@ -820,6 +822,8 @@ initStatusVfxPool(scene);
 // docs/ALPHA-AND-BACKEND.md.
 initNetwork();
 initDeathFeed();
+initPlayerProfile(); // dev-only: the behavioral fingerprint the deep reads
+initAIRewards(); // dev-only: the deep remarks on finds (Phase-5 prototype)
 // Drain any queued run tapes (recorded offline) on every connect.
 initRunSync();
 // Launch telemetry — error capture + funnel events. No-op until an endpoint is
