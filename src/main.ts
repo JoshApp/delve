@@ -238,9 +238,19 @@ setWebGPUMode(WEBGPU);
 // valid without preservation.
 let renderer: THREE.WebGLRenderer;
 if (WEBGPU) {
+  // ?forcewebgl=1 — GATE TEST: force WebGPURenderer onto its WebGL2 BACKEND while
+  // keeping the node pipeline (isWebGPU() stays true). This IS the real fallback
+  // path the ~40% of mobile without WebGPU will run — the node/TSL materials
+  // compiled to GLSL through the node RenderPipeline, NOT the legacy render-target.ts
+  // WebGL build. Lets us measure node-on-WebGL2 vs the dedicated WebGL build on the
+  // same machine before committing to a renderer consolidation.
+  const forceWebGL = new URLSearchParams(window.location.search).get('forcewebgl') === '1';
   // trackTimestamp: native GPU timestamp queries for the profiler (frame-timing
   // reads renderer.resolveTimestampsAsync). No-op if the adapter lacks the feature.
-  const wgpu = new WebGPURenderer({ canvas, antialias: false, trackTimestamp: true });
+  // On the forced WebGL2 backend timestamp queries may be unavailable — keep it on
+  // (harmless) and fall back to frame-time (lastMs) for the comparison if so.
+  const wgpu = new WebGPURenderer({ canvas, antialias: false, trackTimestamp: true, forceWebGL });
+  if (forceWebGL && import.meta.env.DEV) console.log('[gate] forceWebGL=1 — node pipeline on WebGL2 backend');
   // Tiled (Forward+) lighting prototype (?tiled=1). Bins point lights into screen
   // tiles via a compute pass so each fragment shades at most ~8 lights regardless
   // of total count — lets the torch count climb without the per-fragment wall.
