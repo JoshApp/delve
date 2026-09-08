@@ -210,6 +210,10 @@ const NAV_STUCK_TIME = CONFIG.ENEMY_AI.NAV_STUCK_TIME;
 
 export interface Enemy extends Damageable {
   entityId: EntityId;
+  /** DEV: why this mob is doing what it is doing — its state, and the branch
+   *  `canSeePlayer` last came out of. Read by debug/flicker-recorder.ts, which
+   *  exists because the inert-room bug does not reproduce in the harness. */
+  debugAI?: () => { kind: string; state: string; why: string; burrow: string; dormant: boolean };
   /** Spec id from src/content/enemies.ts ('rat', 'skirmisher', etc.). */
   kind: string;
   /** Which side it's on (content/factions.ts). Drives whether it counts as a
@@ -742,6 +746,18 @@ export function createEnemy(
   let fuseBeatPhase = 0;   // accelerating pulse clock for an armed blast
 
   let state: EnemyState = options?.dormant ? 'dormant' : 'idle';
+  // ── WHY THIS MOB IS NOT COMING FOR YOU ───────────────────────────────────
+  //
+  // Josh, on a bug that has been chased more than once: *"rooms full of enemies, the
+  // enemies are completely inert ... no matter what i do, walk in there, attack, kill
+  // them, they dont move. the maggots in there move."*
+  //
+  // The aggro harness cannot reproduce it (0 of 34 across four seeds — every mob engages),
+  // so the answer is in a real session, and 'idle' on its own does not say why. This does:
+  // the last verdict canSeePlayer reached, and the branch it reached it on. `debugAI()`
+  // publishes it, and debug/flicker-recorder.ts samples it while somebody plays, so an
+  // inert room becomes a file instead of a theory.
+  let seeWhy = 'unset';
   let phaseTimer = 0;
   let aliveLocal = true;
 
@@ -2262,25 +2278,28 @@ export function createEnemy(
   //   - Sight (inside sightRange, inside cone, AND clear LOS to player)
   // Hearing wins ties — close enough always trips, regardless of facing.
   function canSeePlayer(playerPos: THREE.Vector3, walkable: WalkableRegion): boolean {
+    seeWhy = 'unset';
     // THE THRESHOLD (player/arrival.ts): someone who just came down the stairs
     // and hasn't moved yet is not here as far as the dungeon is concerned.
     // Gating SIGHT rather than only damage is the half that matters — a pack
     // that aggros while you're still finding your thumbs is already mid-charge
     // by the time you can answer it.
-    if (isArrivalGrace()) return false;
+    if (isArrivalGrace()) { seeWhy = 'arrival-grace'; return false; }
     const dx = playerPos.x - container.position.x;
     const dz = playerPos.z - container.position.z;
     const distSq = dx * dx + dz * dz;
-    if (distSq < hearingRangeSq) return true;
+    if (distSq < hearingRangeSq) { seeWhy = 'heard'; return true; }
     // Peripheral sight: within peripheralRange, a clear line of sight is enough
     // — no cone. (Long-range detection past peripheralRange still needs the cone
     // below, so a distant player outside the gaze stays unseen — stealth holds.)
     if (distSq < peripheralRangeSq) {
-      return walkable.hasLineOfSight(
+      const clear = walkable.hasLineOfSight(
         container.position.x, container.position.z, playerPos.x, playerPos.z,
       );
+      seeWhy = clear ? 'peripheral' : 'blocked-peripheral';
+      return clear;
     }
-    if (distSq > sightRangeSq) return false;
+    if (distSq > sightRangeSq) { seeWhy = 'out-of-range'; return false; }
     // Cone check (uses current container yaw — the enemy's facing).
     // Container facing: container's "forward" is -Z in local space (per
     // the lookAt convention we set in faceTarget). Convert to world.
@@ -2290,12 +2309,14 @@ export function createEnemy(
     const forwardX = -Math.sin(container.rotation.y);
     const forwardZ = -Math.cos(container.rotation.y);
     const dot = forwardX * ndx + forwardZ * ndz;
-    if (dot < sightConeCos) return false;
+    if (dot < sightConeCos) { seeWhy = 'behind-cone'; return false; }
     // LOS — straight line, blocked by walls only (not pillars/altar).
-    return walkable.hasLineOfSight(
+    const clear = walkable.hasLineOfSight(
       container.position.x, container.position.z,
       playerPos.x, playerPos.z,
     );
+    seeWhy = clear ? 'sighted' : 'blocked-sight';
+    return clear;
   }
 
   // Pick a random emit point across the body volume (a cylinder ~the mob's
@@ -3592,6 +3613,14 @@ export function createEnemy(
 
   return {
     entityId,
+    /** DEV: why this mob is behaving as it is — see `seeWhy`. */
+    debugAI: () => ({
+      kind: spec.id,
+      state,
+      why: seeWhy,
+      burrow: burrowState,
+      dormant: dormantLocal,
+    }),
     kind: spec.id,
     faction: spec.faction ?? DEFAULT_FACTION,
     // Backed by the closure flag above so the death handler (which closes over

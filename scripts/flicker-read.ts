@@ -19,6 +19,7 @@ interface Sample {
   t: number; cam: [number, number, number]; yaw: number;
   sig: Array<[number, number, number, number, string, number]>;
   lit: Array<[string, number, number, string, number, number, number]>;
+  mob?: Array<[string, number, string, string, string]>;
 }
 
 const want = process.argv[2];
@@ -110,6 +111,39 @@ for (const [id, fs] of [...litFlips].sort((a, b) => b[1].length - a[1].length).s
   for (const f of fs.slice(0, 3)) {
     console.log(`      t=${f.t.toFixed(1)}s  emit ${f.from.toFixed(2)} → ${f.to.toFixed(2)}`
       + `  camera moved ${(f.moved * 100).toFixed(1)}cm  (${f.why || 'bound'})`);
+  }
+}
+
+// ── INERT MOBS ───────────────────────────────────────────────────────────────
+//
+// A mob within a few metres that never leaves 'idle' is the report. `why` is the branch
+// canSeePlayer last came out of, and it is the answer: 'heard' means it perceived you and
+// something else is holding it; 'arrival-grace' means the threshold never ended;
+// 'blocked-sight' or 'blocked-peripheral' means the wall grid thinks there is stone
+// between you; 'unset' means canSeePlayer was never called at all, which would mean the
+// mob is not being ticked.
+console.log(`\n── MOBS ─────────────────────────────────────────────────────────`);
+{
+  const worst = new Map<string, { close: number; idle: number; whys: Map<string, number> }>();
+  for (const s of samples) {
+    for (const [kind, dist, state, why] of s.mob ?? []) {
+      if (dist > 8) continue;                       // only what is on top of the player
+      const r = worst.get(kind) ?? { close: 0, idle: 0, whys: new Map() };
+      r.close++;
+      if (state === 'idle' || state === 'dormant') {
+        r.idle++;
+        r.whys.set(why, (r.whys.get(why) ?? 0) + 1);
+      }
+      worst.set(kind, r);
+    }
+  }
+  if (!worst.size) console.log('  no mob came within 8m. Nothing to say about aggro.\n');
+  for (const [kind, r] of [...worst].sort((a, b) => b[1].idle - a[1].idle)) {
+    const pct = ((r.idle / r.close) * 100).toFixed(0);
+    const flag = r.idle / r.close > 0.5 ? '   ← INERT' : '';
+    console.log(`  ${kind.padEnd(16)} ${r.close} samples within 8m, ${pct}% of them idle`
+      + (r.whys.size ? `  why: ${[...r.whys].sort((a, b) => b[1] - a[1]).map(([w, n]) => `${w}×${n}`).join(' ')}` : '')
+      + flag);
   }
 }
 

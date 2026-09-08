@@ -29,6 +29,7 @@ import * as THREE from 'three';
 import { DEV } from './dev';
 import { debugSignalMap } from '../scene/signal-layer';
 import { debugLightMap } from '../scene/light-pool';
+import { getActiveLevel } from '../level/active-level';
 
 function flag(name: string): boolean {
   if (typeof window === 'undefined') return false;
@@ -51,6 +52,16 @@ interface Sample {
   sig: Array<[number, number, number, number, string, number]>;
   /** [id, x, z, why, gates, vis, emit] per light in range. */
   lit: Array<[string, number, number, string, number, number, number]>;
+  /**
+   * [kind, dist, state, why, burrow] per living enemy in range.
+   *
+   * Josh: *"rooms full of enemies, the enemies are completely inert ... the maggots in
+   * there move."* The aggro harness cannot reproduce it — 0 of 34 mobs across four seeds
+   * all engage — so the only place the answer exists is a real session. `state` alone does
+   * not say why a mob sits in 'idle'; `why` is the branch canSeePlayer last came out of,
+   * which is the whole question.
+   */
+  mob: Array<[string, number, string, string, string]>;
 }
 
 let samples: Sample[] = [];
@@ -105,12 +116,25 @@ export function tickFlickerRecorder(camera: THREE.Camera, dt: number): void {
               +l.vis.toFixed(3), +l.emit.toFixed(3)]);
   }
 
+  const mob: Sample['mob'] = [];
+  const lv = getActiveLevel();
+  if (lv) {
+    for (const e of lv.enemies) {
+      if (!e.alive || !e.debugAI) continue;
+      const d2 = (e.position.x - cx) ** 2 + (e.position.z - cz) ** 2;
+      if (d2 > r2) continue;
+      const a = e.debugAI();
+      mob.push([a.kind, +Math.sqrt(d2).toFixed(1), a.state, a.why, a.burrow]);
+    }
+  }
+
   samples.push({
     t: +(performance.now() / 1000).toFixed(3),
     cam: [+cx.toFixed(3), +cy.toFixed(3), +cz.toFixed(3)],
     yaw: +Math.atan2(_fwd.x, _fwd.z).toFixed(3),
     sig,
     lit,
+    mob,
   });
 
   if (sincePost >= POST_EVERY_S) { sincePost = 0; post(); }
