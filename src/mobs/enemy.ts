@@ -213,7 +213,8 @@ export interface Enemy extends Damageable {
   /** DEV: why this mob is doing what it is doing — its state, and the branch
    *  `canSeePlayer` last came out of. Read by debug/flicker-recorder.ts, which
    *  exists because the inert-room bug does not reproduce in the harness. */
-  debugAI?: () => { kind: string; state: string; why: string; burrow: string; dormant: boolean };
+  debugAI?: () => { kind: string; state: string; why: string; burrow: string; dormant: boolean;
+                    aggroed: boolean };
   /** Spec id from src/content/enemies.ts ('rat', 'skirmisher', etc.). */
   kind: string;
   /** Which side it's on (content/factions.ts). Drives whether it counts as a
@@ -2694,13 +2695,31 @@ export function createEnemy(
     if (seesPlayer) {
       timeSinceLOS = 0;
       lastSeenPos.copy(playerPos);
-      if (!aggroed) {
-        aggroed = true;
-        if (state === 'idle' || state === 'returning') {
-          state = 'alerted';
-          phaseTimer = 0;
-          playEnemyWindup(audioSizeFor(spec), container.position);  // "I see you" growl
-        }
+      // ── SEEING YOU IS A LEVEL, NOT AN EDGE ─────────────────────────────────
+      //
+      // Josh: *"rooms full of enemies, the enemies are completely inert ... no matter what
+      // i do, walk in there, attack, kill them, they dont move."* Traced in a real session
+      // (debug/flicker-recorder.ts): the acolyte was `sighted` in 194 of 220 samples with
+      // the player inside 8m, and sat in `idle` for 100% of them. It could see him the
+      // whole time.
+      //
+      // Because the state change lived inside `if (!aggroed)`. That guard is for the
+      // GROWL — "I see you" should play once per aggro, not every frame. But it was also
+      // gating the only thing that gets a mob out of idle, so any mob that reached
+      // `state === 'idle'` while `aggroed` was still true went permanently deaf: the edge
+      // had already fired and could never fire again. `returning` → home → idle is one
+      // such path, and it leaves the whole room that way, because they all went home
+      // together.
+      //
+      // So the two are separated. Perceiving you sets the state EVERY frame it is true;
+      // only the stinger is edged. A mob that can see you cannot be idle — that is now
+      // unrepresentable rather than merely unlikely.
+      const wasAggroed = aggroed;
+      aggroed = true;
+      if (state === 'idle' || state === 'returning') {
+        state = 'alerted';
+        phaseTimer = 0;
+        if (!wasAggroed) playEnemyWindup(audioSizeFor(spec), container.position);  // "I see you" growl
       }
       // Shared aggro — broadcast the player's position so nearby
       // idle mobs join the fight. Overwriting each frame is fine;
@@ -3062,6 +3081,12 @@ export function createEnemy(
         const distHome = Math.hypot(dxr, dzr);
         if (distHome < 0.25) {
           state = 'idle';
+          // ARRIVING HOME IS GIVING UP. Without this the mob idles with `aggroed` still
+          // set, which used to be a life sentence — see "seeing you is a level" above.
+          // Belt and braces now that the state change no longer depends on it, but the
+          // pairing was incoherent on its own terms: standing at your post, not hunting,
+          // is not being aggroed.
+          aggroed = false;
           // Reset scan so it picks a fresh target next idle tick.
           scanTimer = scanInterval;
           scanTargetYaw = homeYaw;
@@ -3620,6 +3645,8 @@ export function createEnemy(
       why: seeWhy,
       burrow: burrowState,
       dormant: dormantLocal,
+      /** The flag that made an idle mob permanently deaf — see "seeing you is a level". */
+      aggroed,
     }),
     kind: spec.id,
     faction: spec.faction ?? DEFAULT_FACTION,
