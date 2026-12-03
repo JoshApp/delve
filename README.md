@@ -22,7 +22,7 @@ Open the live build → Share → Add to Home Screen. You'll have a daily-iterab
 GitHub Pages, automatic on push.
 
 - Workflow: `.github/workflows/deploy.yml`
-- Live URL: `https://joshapp.github.io/brainstorm/`
+- Live URL: `https://joshapp.github.io/delve/`
 - One-time UI step (already done): `Settings → Pages → Source: GitHub Actions`
 
 ## Tuning

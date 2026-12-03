@@ -156,7 +156,7 @@ async function main() {
   const query = `autostart=1&seed=${seed}&depth=${depth}&dev=1${pose}`;
   console.log('Reproduce it:');
   console.log(`  headless snap:  npm run delve snap ${reproScenario} phone${pose ? ` --q="${pose.slice(1)}"` : ''}`);
-  console.log(`  in a browser:   /brainstorm/?${query}\n`);
+  console.log(`  in a browser:   /delve/?${query}\n`);
 
   if (has('--snap')) {
     const viewport = argVal('--viewport') ?? 'phone';

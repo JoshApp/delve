@@ -63,7 +63,7 @@ async function main() {
     // --q=a=1&b=2 passes extra URL params through, so a generator flag (e.g.
     // --q=polyfloors=1) can be reachability-checked without a bespoke option.
     const extraQ = argv.find((a) => a.startsWith('--q='))?.slice(4);
-    const url = `http://127.0.0.1:${port}/brainstorm/?harness=1&autostart=1&seed=${seed}&depth=${depth}&freeze=false`
+    const url = `http://127.0.0.1:${port}/delve/?harness=1&autostart=1&seed=${seed}&depth=${depth}&freeze=false`
       + (extraQ ? `&${extraQ}` : '');
     console.log(`reach — seed ${seed} depth ${depth}\n${url}\n`);
     await page.goto(url, { waitUntil: 'networkidle', timeout: 30_000 });

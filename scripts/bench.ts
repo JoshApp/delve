@@ -30,7 +30,7 @@
  *                                            dim the rest
  *
  *   ── Live edit (browser only) ───────────────────────────────────────
- *   npm run dev — then visit /brainstorm/bench.html?subject=model-hand-right&edit=1
+ *   npm run dev — then visit /delve/bench.html?subject=model-hand-right&edit=1
  *   for sliders on every slot's pos/rot, with a "Copy spec" button that
  *   dumps the edited values to the dev console. (NOT supported via the
  *   CLI — needs an interactive browser session.)
@@ -109,7 +109,7 @@ async function main() {
     if (handMode) q.set('hand', '1');
     if (highlight) q.set('highlight', highlight);
     if (light) q.set('light', light);
-    const url = `http://127.0.0.1:${port}/brainstorm/bench.html?${q.toString()}`;
+    const url = `http://127.0.0.1:${port}/delve/bench.html?${q.toString()}`;
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => window.__bench?.ready === true, { timeout: 10000 });
     await page.waitForTimeout(250);   // let the on-demand render settle

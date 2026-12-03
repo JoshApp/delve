@@ -129,7 +129,7 @@ async function main() {
     const ctx = await browser.newContext({ viewport: { width: CELL_W, height: CELL_H } });
     const page: Page = await ctx.newPage();
 
-    const base = `http://127.0.0.1:${port}/brainstorm/`;
+    const base = `http://127.0.0.1:${port}/delve/`;
     await page.goto(urlFor(base), { waitUntil: 'networkidle', timeout: 40_000 });
     await page.waitForTimeout(lab ? 900 : 3000);
 

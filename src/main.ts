@@ -1929,7 +1929,7 @@ if (handleDebugScreenFlags()) {
         // Dev: ?tutorial=1 forces the tutorial path regardless of
         // meta-state, so you can iterate on the tutorial chamber
         // without clearing localStorage each time. URL example:
-        //     https://...brainstorm/?tutorial=1
+        //     https://...delve/?tutorial=1
         const forceTutorial = new URLSearchParams(window.location.search).get('tutorial') === '1';
         const isFirstRun = getMeta().runsAttempted === 0;
         const wantTutorial = forceTutorial || isFirstRun;

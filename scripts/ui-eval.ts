@@ -23,7 +23,7 @@ const specimen = args.find((a) => !a.startsWith('--') && !a.endsWith('.png')) ??
 const out = args.find((a) => a.endsWith('.png')) ?? `/tmp/ui-${specimen}.png`;
 const portI = args.indexOf('--port');
 const PORT = portI >= 0 ? args[portI + 1] : '5191';
-const url = `http://localhost:${PORT}/brainstorm/ui-bench.html?ui=${specimen}`;
+const url = `http://localhost:${PORT}/delve/ui-bench.html?ui=${specimen}`;
 
 // landscape phones (real play orientation) + desktop (secondary market)
 const DEVICES = [

@@ -98,7 +98,7 @@ async function main() {
     const ttkRuns: number[] = [];
     let deaths = 0;
     for (const seed of seeds) {
-      const url = `http://127.0.0.1:${port}/brainstorm/?scenario=threat&enemy=${enemy}&seed=${seed}&simfreeze=1`;
+      const url = `http://127.0.0.1:${port}/delve/?scenario=threat&enemy=${enemy}&seed=${seed}&simfreeze=1`;
       await page.goto(url, { waitUntil: 'domcontentloaded' });
       try {
         await page.waitForFunction(() => !!(window as any).__sim, { timeout: 15_000 });

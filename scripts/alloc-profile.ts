@@ -52,8 +52,8 @@ interface SiteRow {
 
 function shortLoc(url: string, line: number): string {
   if (!url) return '(native/anonymous)';
-  // Vite dev URLs: http://127.0.0.1:PORT/brainstorm/src/foo/bar.ts?t=...
-  const m = url.match(/\/brainstorm\/(.+?)(\?|$)/);
+  // Vite dev URLs: http://127.0.0.1:PORT/delve/src/foo/bar.ts?t=...
+  const m = url.match(/\/delve\/(.+?)(\?|$)/);
   const path = m ? m[1] : url.replace(/^https?:\/\/[^/]+\//, '');
   return `${path}:${line + 1}`;
 }

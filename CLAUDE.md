@@ -781,9 +781,9 @@ On your own machine `gh` is installed and the script polls as designed.
 ### Configuration
 
 - Workflow: `.github/workflows/deploy.yml` — triggers only on push to `main`.
-- Live URL: `https://joshapp.github.io/brainstorm/`
-- Vite is configured with `base: '/brainstorm/'` so the sub-path works.
-- PWA manifest `scope`/`start_url` also use `/brainstorm/` — install-to-home-screen launches at the right URL.
+- Live URL: `https://joshapp.github.io/delve/`
+- Vite is configured with `base: '/delve/'` so the sub-path works.
+- PWA manifest `scope`/`start_url` also use `/delve/` — install-to-home-screen launches at the right URL.
 
 One-time Pages setup (Josh, in the GitHub UI):
 `Settings → Pages → Source: "GitHub Actions"`.

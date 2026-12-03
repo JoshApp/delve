@@ -30,9 +30,9 @@ import { debugCapturePlugin } from './scripts/debug-capture-plugin';
 import { perfRecordPlugin } from './scripts/perf-record-plugin';
 import { artFeedbackPlugin } from './scripts/art-feedback-plugin';
 
-// Served from GitHub Pages at https://joshapp.github.io/brainstorm/
+// Served from GitHub Pages at https://joshapp.github.io/delve/
 // so all built asset URLs need this sub-path prefix.
-const BASE = '/brainstorm/';
+const BASE = '/delve/';
 
 export default defineConfig({
   base: BASE,
@@ -65,7 +65,7 @@ export default defineConfig({
     // Dev-only: receives in-game debug captures → debug-captures/<id>/.
     debugCapturePlugin(),
     // Dev-only: receives perf recordings from the phone → perf-recordings/<id>.json,
-    // and serves them back to /brainstorm/perf-review.html.
+    // and serves them back to /delve/perf-review.html.
     perfRecordPlugin(),
     // Dev-only: receives art-suite feedback (stars · notes · drawings) → art-feedback/<id>/.
     artFeedbackPlugin(),
@@ -149,7 +149,7 @@ export default defineConfig({
     rollupOptions: {
       // Ship the perf-review viewer alongside the game so a recording made on
       // the live build (which downloads a JSON, no dev server to POST to) can
-      // be reviewed at /brainstorm/perf-review.html — just drag the JSON onto
+      // be reviewed at /delve/perf-review.html — just drag the JSON onto
       // it. (bench.html stays dev-only — not listed, so it isn't built.)
       input: {
         main: 'index.html',

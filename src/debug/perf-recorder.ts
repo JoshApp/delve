@@ -15,7 +15,7 @@
 //   • On a dev server (localhost / LAN) → POST to /__perf, lands on the PC.
 //   • On the live build (a phone) → navigator.share() into the OS share sheet
 //     (AirDrop / email-to-self), falling back to a file download.
-// Review either way at /brainstorm/perf-review.html.
+// Review either way at /delve/perf-review.html.
 //
 // Ships behind the PROFILER TOOLS setting (not DEV-gated). The ring only fills
 // while the tools are enabled, so there's no cost for players. Note: buffering
@@ -447,7 +447,7 @@ async function deliver(rec: Recording): Promise<void> {
       });
       if (res.ok) {
         const j = (await res.json()) as { dir?: string; id?: string };
-        toast(`saved → ${j.dir ?? id}\nreview at /brainstorm/perf-review.html`);
+        toast(`saved → ${j.dir ?? id}\nreview at /delve/perf-review.html`);
         return;
       }
     } catch { /* fall through to download */ }

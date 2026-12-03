@@ -75,7 +75,7 @@ async function main(): Promise<void> {
     page.on('pageerror', (e) => console.log(`  [browser pageerror] ${e.message}`));
 
     // ── Boot 1: fresh seeded jump ────────────────────────────────────
-    const url1 = `http://127.0.0.1:${port}/brainstorm/?harness=1&autostart=1&seed=${SEED}&depth=${DEPTH}&freeze=false`;
+    const url1 = `http://127.0.0.1:${port}/delve/?harness=1&autostart=1&seed=${SEED}&depth=${DEPTH}&freeze=false`;
     console.log(`Boot 1: ${url1}`);
     await page.goto(url1, { waitUntil: 'networkidle', timeout: 30_000 });
     await page.waitForFunction(
@@ -104,7 +104,7 @@ async function main(): Promise<void> {
     if (parsed1.startedAt !== SEED) throw new Error(`save.startedAt=${parsed1.startedAt}, want ${SEED} (seed)`);
 
     // ── Boot 2: CONTINUE the saved run ──────────────────────────────
-    const url2 = `http://127.0.0.1:${port}/brainstorm/?harness=1&autostart=continue&freeze=false`;
+    const url2 = `http://127.0.0.1:${port}/delve/?harness=1&autostart=continue&freeze=false`;
     console.log(`\nBoot 2: ${url2}`);
     await page.goto(url2, { waitUntil: 'networkidle', timeout: 30_000 });
     await page.waitForFunction(

@@ -71,7 +71,7 @@ async function main() {
   page.on('pageerror', (e) => console.log(`  [pageerror] ${e.message}`));
   try {
     for (const seed of seeds) {
-      const url = `http://127.0.0.1:${port}/brainstorm/?harness=1&autostart=1&seed=${seed}&depth=${depth}&dev=1&god=1&freeze=false`;
+      const url = `http://127.0.0.1:${port}/delve/?harness=1&autostart=1&seed=${seed}&depth=${depth}&dev=1&god=1&freeze=false`;
       await page.goto(url, { waitUntil: 'networkidle', timeout: 40_000 });
       await page.waitForFunction(() => Boolean((window as { harness?: unknown }).harness), { timeout: 20_000 });
       const ok = await page.evaluate(`(async () => Promise.race([

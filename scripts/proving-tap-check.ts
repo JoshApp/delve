@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 const CR = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
-const base = 'http://127.0.0.1:5362/brainstorm/';
+const base = 'http://127.0.0.1:5362/delve/';
 const b = await chromium.launch({ executablePath: CR, args: ['--no-sandbox','--disable-dev-shm-usage','--use-gl=swiftshader'] });
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 const page = await ctx.newPage();

@@ -183,7 +183,7 @@ async function main() {
     // generator we are actively changing is the one the driving tool cannot
     // reach, which is how a corridor bug survives to the phone.
     const extraQ = argv.find((a) => a.startsWith('--q='))?.slice(4);
-    const url = `http://127.0.0.1:${port}/brainstorm/?harness=1&autostart=${autostartVal}${target}&freeze=false`
+    const url = `http://127.0.0.1:${port}/delve/?harness=1&autostart=${autostartVal}${target}&freeze=false`
       + (extraQ ? `&${extraQ}` : '');
     const what = continueRun ? 'continue' : vault ? `vault ${vault}` : `seed ${seed} depth ${depth}`;
     console.log(`pilot — ${what}${profile ? ` [profile ${profile}]` : ''}  (${url})\n`);

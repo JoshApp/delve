@@ -34,7 +34,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 SRC = r'C:\Users\josho\Downloads\medieval+lantern+3d+model.glb'
-OUT = (r'\\wsl.localhost\Ubuntu-24.04\home\josh\brainstorm\.claude\worktrees'
+OUT = (r'\\wsl.localhost\Ubuntu\home\josh\delve\.claude\worktrees'
        r'\viewmodel-v3\public\models\lantern.glb')
 
 # How tall the lantern's BODY should be, metres — the part below the bail. The procedural lamp it

@@ -64,7 +64,7 @@ const tag = arg('tag') ? `-${arg('tag')}` : '';
 const scenarioName = arg('scenario') ?? 'spawn';
 // --eval=<js expression> runs in the page after reveal and before sampling (may
 // return a promise). For runtime A/Bs a URL flag can't express, e.g.
-//   --eval="import('/brainstorm/src/style/render-webgpu.ts').then(m=>m.setGradeBypass(true))"
+//   --eval="import('/delve/src/style/render-webgpu.ts').then(m=>m.setGradeBypass(true))"
 // --metrics prints one JSON line per backend after sampling: compile counts
 // (__compileStats) and the pipeline census summary (__pipelineCensus). Counts are
 // exact in headless; times are software rendering and only compare like-for-like
@@ -156,7 +156,7 @@ async function check(backend: Backend): Promise<Result> {
     page.on('console', (m) => consoleLines.push(m.text()));
 
     const flag = backend === 'webgl2' ? '&webgpu=0' : '';
-    const url = `http://127.0.0.1:${port}/brainstorm/?scenario=${scenarioName}&freeze=${frozen ? 'true' : 'false'}${flag}${urlExtra}`;
+    const url = `http://127.0.0.1:${port}/delve/?scenario=${scenarioName}&freeze=${frozen ? 'true' : 'false'}${flag}${urlExtra}`;
     const t0 = Date.now();
     step('goto');
     await page.goto(url, { waitUntil: 'load', timeout: 60_000 });
@@ -186,7 +186,7 @@ async function check(backend: Backend): Promise<Result> {
     }
 
     step('reading backend');
-    const active = await withTimeout(page.evaluate(`import('/brainstorm/src/scene/create-renderer.ts')
+    const active = await withTimeout(page.evaluate(`import('/delve/src/scene/create-renderer.ts')
       .then(function (m) { return m.activeGraphicsBackend(); })
       .catch(function (e) { return 'unreadable: ' + e.message; })`), 'read backend') as string;
     notes.push(`backend ${active}`);
@@ -200,7 +200,7 @@ async function check(backend: Backend): Promise<Result> {
     }
     if (wantCpu) {
       step('cpu listener');
-      await withTimeout(page.evaluate(`import('/brainstorm/src/debug/frame-timing.ts').then(function (m) {
+      await withTimeout(page.evaluate(`import('/delve/src/debug/frame-timing.ts').then(function (m) {
         var acc = window.__bbCpu = { n: 0, sums: {} };
         function add(k, v) { if (typeof v === 'number' && isFinite(v)) acc.sums[k] = (acc.sums[k] || 0) + v; }
         m.addFrameListener(function (s) {

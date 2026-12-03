@@ -47,7 +47,7 @@ async function main(): Promise<void> {
     });
     page.on('pageerror', (e) => console.log(`  [pageerror] ${e.message}`));
 
-    const url = `http://127.0.0.1:${port}/brainstorm/?harness=1&autostart=1&seed=42&depth=2&freeze=false`;
+    const url = `http://127.0.0.1:${port}/delve/?harness=1&autostart=1&seed=42&depth=2&freeze=false`;
     console.log(`Opening ${url}`);
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForFunction(

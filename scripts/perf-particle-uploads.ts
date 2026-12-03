@@ -7,8 +7,8 @@ await withHarness({ viewport: VIEWPORTS.phone }, async harness => {
   await harness.withPage({ scenario: 'in-corridor', flags: { god: '1' } }, async page => {
     await page.waitForFunction(() => !!(window as any).__renderer?.backend?.device && !!(window as any).__scene);
     await page.waitForFunction(async () => {
-      const { isLoading } = await import('/brainstorm/src/scene/loading-gate.ts');
-      const { warmLockHolder } = await import('/brainstorm/src/content/warm-lock.ts');
+      const { isLoading } = await import('/delve/src/scene/loading-gate.ts');
+      const { warmLockHolder } = await import('/delve/src/content/warm-lock.ts');
       if (isLoading() || warmLockHolder()) return false;
       let active = false;
       (window as any).__scene.traverse((o: any) => {

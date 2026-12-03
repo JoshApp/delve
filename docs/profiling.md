@@ -23,7 +23,7 @@ When enabled, an **on-screen toolbar** appears (top-left): `HUD` · `● REC` ·
 | **PERF METER** | "How fast am I right now?" | Settings → PERF METER |
 | **Profiler HUD** | "Which system is eating the frame?" | toolbar `HUD` · `F2` · `?profile=1` |
 | **Session recorder** | "Where did frames drop over the last minute?" | toolbar `● REC` · `F3` · `?record=1` → cockpit |
-| **Perf cockpit** | Scrub a recording across synchronized lanes; drill into one frame | `/brainstorm/perf-review.html` |
+| **Perf cockpit** | Scrub a recording across synchronized lanes; drill into one frame | `/delve/perf-review.html` |
 | **Detached live stream** | Watch the cockpit LIVE in a second tab, at ~zero cost to the game | `F9` · `?stream=1` · `window.__perfStream()` |
 | **DevTools marks** | Native flame chart, incl. remote-over-USB from a phone | `F4` · `?marks=1` |
 | **GPU probe** | Real GPU ms on devices without the timer-query extension | toolbar `GPU` · `F5` |
@@ -130,7 +130,7 @@ hotkeys are quicker.
 
 The live build has no dev server to POST to, so stopping a recording
 **downloads** the JSON instead. Review it in the **cockpit** at
-**`/brainstorm/perf-review.html`** (deployed alongside the game) — drag the
+**`/delve/perf-review.html`** (deployed alongside the game) — drag the
 downloaded `.json` onto the page.
 
 ## Hotkeys (desktop)
@@ -161,7 +161,7 @@ server.
 3. Stop the recording (`F3` again / `window.__perfRec.stop()`). It POSTs the
    timeline to the dev server, which writes `perf-recordings/<id>.json` on the PC.
    (No dev server reachable? It falls back to a file **download** instead.)
-4. On the PC: open **`/brainstorm/perf-review.html`** (the cockpit). Pick the
+4. On the PC: open **`/delve/perf-review.html`** (the cockpit). Pick the
    recording from the dropdown (or drag a downloaded `.json` onto the page).
 
 ### Reading the cockpit
@@ -213,7 +213,7 @@ recorder already costs) plus **one `postMessage` per frame** — no canvas, no
 layout. (`src/debug/perf-stream.ts` over a `BroadcastChannel`.)
 
 1. In the game: enable the stream — `F9`, `?stream=1`, or `window.__perfStream()`.
-2. In a **second tab/window** open the cockpit (`/brainstorm/perf-review.html`)
+2. In a **second tab/window** open the cockpit (`/delve/perf-review.html`)
    and click **● LIVE**. It connects, follows the tail in real time, and keeps a
    rolling ~60s buffer.
 3. Pin / zoom / pan at any time to freeze and inspect — the live tail keeps
@@ -291,7 +291,7 @@ For an agent-driven capture on real Windows Chrome (real GPU/ANGLE, not WSL
 swiftshader), the `chrome-devtools` MCP drives the Performance panel directly:
 
 1. `new_page` → the game with marks armed, e.g.
-   `…/brainstorm/?scenario=perf-horde&profiler=1&marks=1`.
+   `…/delve/?scenario=perf-horde&profiler=1&marks=1`.
 2. `performance_start_trace` (reload, autoStop off) → let it play a few seconds →
    `performance_stop_trace`.
 3. `performance_analyze_insight` for the headline costs, or read the Timings

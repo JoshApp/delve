@@ -54,7 +54,7 @@ foundations → back to building the game.
   `?record=1` appended, play a floor for a minute or two (one fight), stop the
   recording from the toolbar (it downloads a `.json`), and send the file over.
   Ideally twice: once as-is, once with `?record=1&webgpu=0` for the WebGL2
-  path. Review lives at `/brainstorm/perf-review.html` (docs/profiling.md).
+  path. Review lives at `/delve/perf-review.html` (docs/profiling.md).
   `[unverified]` that a phone stop downloads cleanly today — the doc says so.
 - **The ending.** Act III boss is INTERIM `boiling-king` (`acts.ts:88`); no won
   state; 2 distinct bosses for 3 acts. Design conversation, not engineering.
@@ -329,7 +329,7 @@ Known limits:
 - Settings for stores: shake/haptics/flash toggles, invert-Y, FOV, SFX volume,
   text size, strings table for localisation.
 - Boot payload ~880 KB gzip JS; service worker precaches 9 MB including Clerk.
-- `/brainstorm/` base path hard-coded (`vite.config.ts:38`, manifest) and the
+- `/delve/` base path hard-coded (`vite.config.ts:38`, manifest) and the
   service worker won't run under `file://` — wrappers need a custom protocol or
   base.
 - Local `public/art/` (226 MB, gitignored) lands in any local `dist`: a trap

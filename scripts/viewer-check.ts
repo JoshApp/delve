@@ -28,7 +28,7 @@ const page = await ctx.newPage();
 page.on('console', (m) => { if (m.type() === 'error') console.log('  [err]', m.text()); });
 page.on('pageerror', (e) => console.log('  [pageerror]', e.message));
 
-const base = `http://127.0.0.1:${port}/brainstorm/`;
+const base = `http://127.0.0.1:${port}/delve/`;
 // 1. Launcher
 await page.goto(`${base}?viewer=1`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(800);

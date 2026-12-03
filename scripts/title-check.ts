@@ -23,7 +23,7 @@ await new Promise<void>((res, rej) => {
 });
 
 const browser = await chromium.launch({ executablePath: CHROMIUM, args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=swiftshader'] });
-const base = `http://127.0.0.1:${port}/brainstorm/`;
+const base = `http://127.0.0.1:${port}/delve/`;
 
 for (const vp of [{ name: 'landscape', width: 844, height: 390 }, { name: 'tiny-landscape', width: 740, height: 360 }, { name: 'portrait', width: 390, height: 844 }]) {
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });

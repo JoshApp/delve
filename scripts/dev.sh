@@ -68,8 +68,8 @@ echo "[dev] starting voice-shim on :8787 (model=$VOICE_MODEL, bridge=$VOICE_USE_
 # 3. vite (the game) — foreground. NOT exec'd, so the trap above still fires
 #    and tears down the daemon + shim when this exits.
 echo "[dev] ───────────────────────────────────────────────"
-echo "[dev]  GAME →  http://localhost:5173/brainstorm/"
-echo "[dev]  (note the /brainstorm/ — bare localhost:5173 is blank)"
+echo "[dev]  GAME →  http://localhost:5173/delve/"
+echo "[dev]  (note the /delve/ — bare localhost:5173 is blank)"
 echo "[dev]  phone:  open the Network URL vite prints just below"
 echo "[dev]  shim :8787 · daemon :7429 · Ctrl-C stops everything"
 echo "[dev] ───────────────────────────────────────────────"

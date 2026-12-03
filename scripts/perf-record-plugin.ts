@@ -3,7 +3,7 @@
 //
 // Flow: phone hits the dev server (vite --host) → records a session → the
 // browser POSTs the timeline JSON here → this writes perf-recordings/<id>.json
-// on the PC. Then the PC opens /brainstorm/perf-review.html, which lists +
+// on the PC. Then the PC opens /delve/perf-review.html, which lists +
 // loads recordings through this same endpoint. That's the "play on the phone,
 // review on the PC over WiFi" loop, no USB needed.
 //

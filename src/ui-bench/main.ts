@@ -7,7 +7,7 @@
 // engine, no scene, no combat. So the carved UI language can be tuned DOM-fast
 // and reviewed instantly instead of booting a run and fighting fade-ins.
 //
-//   Dev:  /brainstorm/ui-bench.html?ui=<specimen>     (default: gallery)
+//   Dev:  /delve/ui-bench.html?ui=<specimen>     (default: gallery)
 //   Snap: npm run snap -- ui-<specimen>               (e.g. ui-gallery)
 //
 // Add a specimen by pushing to SPECIMENS. Keep the gallery the source of truth

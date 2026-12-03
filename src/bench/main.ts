@@ -3,8 +3,8 @@
 // dev server (and never ships to the live site). No game imports: just Three +
 // the content builders + the studio.
 //
-//   /brainstorm/bench.html                     → picker (browse all subjects)
-//   /brainstorm/bench.html?subject=mob-ghoul   → hero shot of the ghoul model
+//   /delve/bench.html                     → picker (browse all subjects)
+//   /delve/bench.html?subject=mob-ghoul   → hero shot of the ghoul model
 //   ?subject=...&grid=12                        → 12-angle turntable contact sheet
 //   ?subject=mob-ghoul&anim=8                   → telegraph windup→strike→recover
 //   ?subject=fx-shatter-burst&anim=8            → an effect's lifetime

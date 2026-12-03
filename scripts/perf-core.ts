@@ -111,7 +111,7 @@ function buildUrl(base: string, cfg: SampleConfig): string {
   // for a registry entry named ''. See scripts/perf-depths.ts.
   if (cfg.scenario) params.set('scenario', cfg.scenario);
   for (const [k, v] of Object.entries(cfg.flags ?? {})) params.set(k, v);
-  return `${base}/brainstorm/?${params.toString()}`;
+  return `${base}/delve/?${params.toString()}`;
 }
 
 export function flagLabel(cfg: SampleConfig): string {

@@ -38,7 +38,7 @@ assert SIDE in ('right', 'left'), SIDE
 SIDE_SIGN = 1 if SIDE == 'right' else -1
 
 # The share name is the DISTRO name, `Ubuntu-24.04` -- a bare `Ubuntu` resolves to nothing.
-OUT = (r'\\wsl.localhost\Ubuntu-24.04\home\josh\brainstorm\.claude\worktrees'
+OUT = (r'\\wsl.localhost\Ubuntu\home\josh\delve\.claude\worktrees'
        r'\viewmodel-v3\public\models\bone-hand-' + SIDE + '.glb')
 
 # The authored hand's frame, emitted from content/hand.ts by scripts/hand-frame.ts.

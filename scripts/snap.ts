@@ -275,14 +275,14 @@ async function main() {
     if (scenario.startsWith('ui-')) {
       const specimen = scenario.slice('ui-'.length);
       // --q rides along here too, so `--q=tab=graphics` snaps a named settings tab.
-      url = `http://127.0.0.1:${port}/brainstorm/ui-bench.html?ui=${encodeURIComponent(specimen)}${extraQ}`;
+      url = `http://127.0.0.1:${port}/delve/ui-bench.html?ui=${encodeURIComponent(specimen)}${extraQ}`;
     }
-    else if (scenario === 'end') url = `http://127.0.0.1:${port}/brainstorm/?showEnd=1&fakemeta=1`;
-    else if (scenario === 'title-continue') url = `http://127.0.0.1:${port}/brainstorm/?fakesave=1`;
-    else if (scenario === 'title-veteran') url = `http://127.0.0.1:${port}/brainstorm/?fakemeta=1`;
-    else if (scenario === 'codex') url = `http://127.0.0.1:${port}/brainstorm/?fakemeta=1&showCodex=1`;
-    else if (scenario === 'stash') url = `http://127.0.0.1:${port}/brainstorm/?fakemeta=1&showStash=1`;
-    else if (scenario === 'safe-transition') url = `http://127.0.0.1:${port}/brainstorm/?showSafeTransition=1`;
+    else if (scenario === 'end') url = `http://127.0.0.1:${port}/delve/?showEnd=1&fakemeta=1`;
+    else if (scenario === 'title-continue') url = `http://127.0.0.1:${port}/delve/?fakesave=1`;
+    else if (scenario === 'title-veteran') url = `http://127.0.0.1:${port}/delve/?fakemeta=1`;
+    else if (scenario === 'codex') url = `http://127.0.0.1:${port}/delve/?fakemeta=1&showCodex=1`;
+    else if (scenario === 'stash') url = `http://127.0.0.1:${port}/delve/?fakemeta=1&showStash=1`;
+    else if (scenario === 'safe-transition') url = `http://127.0.0.1:${port}/delve/?showSafeTransition=1`;
     // run-<seed>-<depth>: reproduce a specific procgen floor deterministically
     // (the same seed+depth a bug report captures — see `delve repro`). Boots
     // straight onto depth-N of that seed via the seeded-jump path (?dev=1 gate).
@@ -292,18 +292,18 @@ async function main() {
       const depthStr = parts[2] ?? '1';
       // autostart=1 enters the seeded-jump boot path (handleAutostart); dev=1
       // unlocks depth>1. Without autostart the title screen shows instead.
-      url = `http://127.0.0.1:${port}/brainstorm/?autostart=1&seed=${encodeURIComponent(seedStr)}&depth=${encodeURIComponent(depthStr)}&dev=1${inspectOverride}${inspQ}${extraQ}`;
+      url = `http://127.0.0.1:${port}/delve/?autostart=1&seed=${encodeURIComponent(seedStr)}&depth=${encodeURIComponent(depthStr)}&dev=1${inspectOverride}${inspQ}${extraQ}`;
     }
-    else if (isBare) url = `http://127.0.0.1:${port}/brainstorm/`;
+    else if (isBare) url = `http://127.0.0.1:${port}/delve/`;
     // Item viewer: `item-<id>` is sugar for the generic `item`
     // scenario with the requested item id passed via the &item=
     // URL override. Lets us snap any of the 50+ items with one
     // scenario row + one snap arg.
     else if (scenario.startsWith('item-')) {
       const itemId = scenario.slice('item-'.length);
-      url = `http://127.0.0.1:${port}/brainstorm/?scenario=item&item=${encodeURIComponent(itemId)}${freezeOverride}${inspectOverride}${hudOnlyOverride}${subjectOnlyOverride}${shadowsOverride}`;
+      url = `http://127.0.0.1:${port}/delve/?scenario=item&item=${encodeURIComponent(itemId)}${freezeOverride}${inspectOverride}${hudOnlyOverride}${subjectOnlyOverride}${shadowsOverride}`;
     }
-    else url = `http://127.0.0.1:${port}/brainstorm/?scenario=${encodeURIComponent(scenario)}${freezeOverride}${inspectOverride}${hudOnlyOverride}${subjectOnlyOverride}${shadowsOverride}${ps1Override}${portalCull}${phaseOverride}${crtFilm}${inspQ}${extraQ}`;
+    else url = `http://127.0.0.1:${port}/delve/?scenario=${encodeURIComponent(scenario)}${freezeOverride}${inspectOverride}${hudOnlyOverride}${subjectOnlyOverride}${shadowsOverride}${ps1Override}${portalCull}${phaseOverride}${crtFilm}${inspQ}${extraQ}`;
     // Backend. WebGPU is the default because it's what ships; `--webgl` appends
     // ?webgpu=0 to force the WebGL2 backend instead (useful for A/B-ing a
     // rendering difference, or when a Dawn validation error is the thing under

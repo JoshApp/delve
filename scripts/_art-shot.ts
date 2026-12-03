@@ -9,7 +9,7 @@ const CANDS = [
   process.env.HOME + '/.cache/ms-playwright/chromium-1148/chrome-linux/chrome',
 ];
 const exe = CANDS.find((p) => existsSync(p));
-const url = process.argv[2] ?? 'http://localhost:5175/brainstorm/art.html';
+const url = process.argv[2] ?? 'http://localhost:5175/delve/art.html';
 const out = process.argv[3] ?? '/tmp/art-viewer.png';
 const b = await chromium.launch({ executablePath: exe });
 const ctx = await b.newContext({ viewport: { width: 1300, height: 1450 }, serviceWorkers: 'block' });

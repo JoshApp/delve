@@ -73,7 +73,7 @@ async function main(): Promise<void> {
     // freeze=false overrides the scenario's debug-freeze so the harness's
     // own pause source is the ONLY one active — proves the harness pause
     // works in isolation.
-    const url = `http://127.0.0.1:${port}/brainstorm/?harness=1&scenario=spawn&freeze=false`;
+    const url = `http://127.0.0.1:${port}/delve/?harness=1&scenario=spawn&freeze=false`;
     console.log(`Opening ${url}`);
     await page.goto(url, { waitUntil: 'networkidle', timeout: 30_000 });
 

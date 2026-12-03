@@ -26,7 +26,7 @@ const ctx = await browser.newContext({ viewport: { width: 844, height: 390 } });
 const page = await ctx.newPage();
 page.on('pageerror', (e) => console.log('  [pageerror]', e.message));
 
-const base = `http://127.0.0.1:${port}/brainstorm/`;
+const base = `http://127.0.0.1:${port}/delve/`;
 await page.goto(base, { waitUntil: 'networkidle' });
 await page.waitForTimeout(800);
 

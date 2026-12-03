@@ -30,16 +30,16 @@ try {
   }));
   await page.goto(`${server.resolvedUrls!.local[0]}__floating_ui`);
   await page.evaluate(async () => {
-    const preview = await import('/brainstorm/src/ui/item-preview.ts');
-    const prompt = await import('/brainstorm/src/ui/interact-label.ts');
-    const overlay = await import('/brainstorm/src/ui/item-overlay.ts');
-    const interactions = await import('/brainstorm/src/interactables/system.ts');
+    const preview = await import('/delve/src/ui/item-preview.ts');
+    const prompt = await import('/delve/src/ui/interact-label.ts');
+    const overlay = await import('/delve/src/ui/item-overlay.ts');
+    const interactions = await import('/delve/src/interactables/system.ts');
     // Reuse the game's Three instance (no renderer or level needed).
-    const THREE = await import('/brainstorm/node_modules/three/build/three.module.js');
+    const THREE = await import('/delve/node_modules/three/build/three.module.js');
     const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 30);
     camera.position.set(0, 1.6, 0);
     const canvas = document.querySelector('canvas')!;
-    const { ITEMS } = await import('/brainstorm/src/content/items.ts');
+    const { ITEMS } = await import('/delve/src/content/items.ts');
     const item = ITEMS['rusted-sword'];
     for (let i = 0; i < 3; i++) {
       preview.registerItemPreview(`perf-${i}`, item);

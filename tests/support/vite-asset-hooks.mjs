@@ -13,7 +13,7 @@ export async function resolve(specifier, context, next) {
 // `import.meta.env` is Vite's; under plain Node it is undefined, so any game
 // module that reads `.DEV` at top level throws on import. Give it the
 // production values the live site is built with.
-const ENV = '({ DEV: false, PROD: true, MODE: "production", BASE_URL: "/brainstorm/" })';
+const ENV = '({ DEV: false, PROD: true, MODE: "production", BASE_URL: "/delve/" })';
 export async function load(url, context, next) {
   const r = await next(url, context);
   if (url.startsWith('file:') && url.includes('/src/') && r.source != null) {

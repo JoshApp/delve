@@ -218,7 +218,7 @@ stair. You're doing better. For now."* Chosen because:
 A static PWA + remote backend is the correct architecture, not a
 compromise:
 
-- **GitHub Pages** — the static client (unchanged, `base: '/brainstorm/'`).
+- **GitHub Pages** — the static client (unchanged, `base: '/delve/'`).
 - **SpacetimeDB Maincloud** — WSS endpoint; the client opens a secure
   websocket. Token-authed, not origin-gated — no CORS dance.
 - **LLM proxy** — separate HTTPS Worker the client calls.

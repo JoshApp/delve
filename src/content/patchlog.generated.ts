@@ -4,278 +4,77 @@
 
 export const GENERATED_PATCHLOG = [
   {
-    "version": "Build 55",
-    "date": "2026-08-20",
-    "entries": [
-      {
-        "tag": "tune",
-        "text": "The dungeon settles into its new dark. The lantern reaches further, the corners do not, and nothing glows without a reason.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "Eyes in the dark carry now. Bring a light and they settle into a face, which is rarely an improvement.",
-        "area": [
-          "atmosphere",
-          "combat"
-        ]
-      },
-      {
-        "tag": "add",
-        "text": "Things in the dark are shapes with eyes now. Bring a light if you want to know what you are fighting.",
-        "area": [
-          "atmosphere",
-          "combat"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "The rooms lose their courtesy glow. What light there is now comes from something you can point at.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "The dark overhead settles into its shape, and the line where it starts stops being a line.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "Every room now ends in nothing overhead, and the edge of it wanders like something breathing.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "The air over your head has started drinking the light. Small rooms dim; tall ones simply have no top.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "The dark stops being a line drawn across the walls and becomes something that creeps in from wherever the light cannot reach.",
-        "area": [
-          "atmosphere"
-        ]
-      }
-    ]
-  },
-  {
-    "version": "Build 54",
-    "date": "2026-08-19",
-    "entries": [
-      {
-        "tag": "tune",
-        "text": "The dark hangs under the ceiling like a held breath. Low rooms keep their headroom; high ones lose their tops entirely.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "The dark overhead learns about stairs, and stops letting a lantern buy back the ceiling of a small room.",
-        "area": [
-          "atmosphere",
-          "level"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "The dark overhead stops being a straight line, and stops being something you can out-shine.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "The dark overhead finds the rest of the dungeon. Every ceiling is in on it now.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "The dark overhead now knows how high the ceiling is. Tall halls keep their height; low corridors press down on you.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "Something above has started drinking the light. Look up and there is nothing to see, which is the point.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "The lantern-bearer settles into its carry. It has held this light a long time and it shows.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "The lantern-bearer's wrist relaxes a few degrees. It has carried this a long way.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "The lantern-bearer holds its light out in front of it at last, palm down, fingers hooked through the bail.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tech",
-        "text": "Two hands come out of the dark now, one holding a light and one holding steel, and neither answers to an arm.",
-        "area": [
-          "atmosphere",
-          "controls"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "The lantern-bearer's hand comes in from the edge of the dark now, rather than pointing itself at you.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "The lantern-bearer holds its light like something that has carried one before.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "The pale sphere that followed you down every stair is gone, and the room where you choose your weapon has a floor again.",
-        "area": [
-          "atmosphere",
-          "level",
-          "tech"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "The lantern-bearer's thumb curls with the rest of the hand now, instead of pointing off into the dark.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "The arms are gone. Two hands come out of the dark carrying a sword and a light, and the dungeon gets the rest of the frame.",
-        "area": [
-          "atmosphere",
-          "controls"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "The lantern-bearer's fingers curl down over the bail at last, instead of grasping at the ceiling.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tune",
-        "text": "The lantern hangs off two hooked fingers now, swinging where the fist used to clench.",
-        "area": [
-          "atmosphere",
-          "controls"
-        ]
-      }
-    ]
-  },
-  {
-    "version": "Build 53",
-    "date": "2026-08-18",
+    "version": "Build 62",
+    "date": "2026-11-24",
     "entries": [
       {
         "tag": "fix",
-        "text": "A fire you can see is a fire that lights the room.",
+        "text": "Death lets go of you when you rise. The menu is no longer viewed from the floor.",
         "area": [
-          "atmosphere"
+          "ui"
         ]
       },
       {
-        "tag": "fix",
-        "text": "A sealed doorway keeps its room, and the passage behind you stops following you around.",
-        "area": [
-          "level",
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "tech",
-        "text": "The dungeon draws only what you have opened your way into.",
-        "area": [
-          "level"
-        ]
-      },
-      {
-        "tag": "tech",
-        "text": "Turn a corner and the passage behind you belongs to the dark again.",
-        "area": [
-          "level",
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "Lean past a corner and the room is there, and a torch on a threshold stops picking a side.",
-        "area": [
-          "level",
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "Step away from a door and the dark takes the room back, torches and all.",
+        "tag": "tune",
+        "text": "Ghoul bone takes the colour of the room it waits in, and their eyes no longer hide behind the dark of a doorway.",
         "area": [
           "atmosphere",
-          "level"
+          "enemies"
         ]
       },
       {
-        "tag": "tech",
-        "text": "The fire on the title screen stays where it was put, however you left the dials.",
+        "tag": "tune",
+        "text": "The mark you wait under is bigger on a large screen. The wait is not shorter.",
         "area": [
-          "ui",
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "A torch no longer gutters because you turned your head, and a light you walk up to arrives instead of appearing.",
-        "area": [
-          "atmosphere",
-          "level"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "The dark obeys the dials the moment you set them, and a room you have left takes its torches with it.",
-        "area": [
-          "atmosphere",
-          "level",
           "ui"
         ]
       },
       {
         "tag": "fix",
-        "text": "The fire on the title screen burns again, and a torch behind a sealed threshold no longer steals the light from the one beside you.",
+        "text": "The stone in a stairway's walls lines up with the stone round its turn, as if someone had planned it.",
+        "area": [
+          "level"
+        ]
+      },
+      {
+        "tag": "fix",
+        "text": "The turn in a stair is cut from the same stone as the stair, and stops flickering where they meet.",
+        "area": [
+          "level"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "The stone stops pretending to be warm. Whatever amber you see now, a fire put there.",
+        "area": [
+          "atmosphere"
+        ]
+      },
+      {
+        "tag": "fix",
+        "text": "A thing's card picks where to hang when you first look at it, and stays there.",
+        "area": [
+          "ui"
+        ]
+      },
+      {
+        "tag": "fix",
+        "text": "A thing's card no longer shrinks from you or sits on its own TAKE. Read it whole, then take it.",
+        "area": [
+          "ui"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "Settings grows a LOOK TEST: five ways to make the dark a little cleaner, none of them on unless you ask.",
+        "area": [
+          "atmosphere",
+          "ui"
+        ]
+      },
+      {
+        "tag": "fix",
+        "text": "The stones now run round the corners instead of starting over at each one, and the stairs are cut from their own rock at last.",
         "area": [
           "atmosphere",
           "level"
@@ -283,42 +82,168 @@ export const GENERATED_PATCHLOG = [
       },
       {
         "tag": "fix",
-        "text": "The fires stay lit where you can see them, and stop appearing out of nothing as you walk up.",
+        "text": "You wake on each new floor again, already facing it, instead of staring at the stairs until something turns your head.",
         "area": [
-          "atmosphere"
+          "atmosphere",
+          "ui"
         ]
       },
       {
         "tag": "fix",
-        "text": "The dark gives way slowly and takes the ground back fast — and the fires you have already walked past stop going out behind you.",
+        "text": "Continuing a descent puts you back on your floor, not in the waiting room by the fire.",
         "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "Stand before a fire and it burns for you. The sconce it hangs on no longer hides it.",
-        "area": [
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "Sparks keep to the fires you can actually see, and no longer double up over the ones that remain.",
-        "area": [
-          "atmosphere"
+          "ui",
+          "state"
         ]
       },
       {
         "tag": "tune",
-        "text": "The fires carry exactly one threshold. What burns beyond the next seal stays its own business until you break it.",
+        "text": "On a monitor the HUD stops squinting, and keys finally admit what they are for.",
         "area": [
-          "atmosphere"
+          "ui",
+          "hud"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "The satchel lays out what you carry like a reliquary, and the reliquary finally shows its relics properly.",
+        "area": [
+          "ui"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "Build 61",
+    "date": "2026-11-23",
+    "entries": [
+      {
+        "tag": "tune",
+        "text": "The title's skull bar burns as the dungeon loads, and the satchel finally carries a torch.",
+        "area": [
+          "ui",
+          "hud"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "Your breath is carved into three stones now, and your hearts finally match them.",
+        "area": [
+          "ui",
+          "hud"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "The satchel stops listing virtues you never had a way to earn. Your character sheet is shorter, and honest.",
+        "area": [
+          "ui"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "The dark now tells you where you are going while it gets there, and says something unkind on the way.",
+        "area": [
+          "ui"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "Settings speak in plain lit words now, and the title stops listing everything it knows.",
+        "area": [
+          "ui"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "Your character sheet lights the line you are reading. The numbers are still small.",
+        "area": [
+          "ui"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "Things on the floor now say their names over a thin thread of light. They were always this vain.",
+        "area": [
+          "ui"
         ]
       },
       {
         "tag": "fix",
-        "text": "The fires only reach you if there is a way for them to. No more flames burning through solid stone.",
+        "text": "Pick up a pad on a Deck and the thumb buttons step aside. The dungeon does not need you pressing glass you are not touching.",
+        "area": [
+          "controls",
+          "ui"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "Settings are candles and notches now. Most of them still do what they did.",
+        "area": [
+          "ui",
+          "settings"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "The basin asks twice now. It still takes the same.",
+        "area": [
+          "ui",
+          "transactions"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "What ails you is carved now, not coloured: diamonds for what hurts, rings for what helps.",
+        "area": [
+          "ui"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "Your satchel answers to keys and controllers now, and what you hold is read by firelight, scorched at the edges.",
+        "area": [
+          "ui"
+        ]
+      },
+      {
+        "tag": "tune",
+        "text": "The title wears its new name now, and the lantern above it lights whatever you reach for.",
+        "area": [
+          "ui"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "Build 60",
+    "date": "2026-11-22",
+    "entries": [
+      {
+        "tag": "add",
+        "text": "The dungeon accepts controllers now. Your thumbs were never the problem.",
+        "area": [
+          "controls"
+        ]
+      },
+      {
+        "tag": "tech",
+        "text": "Your blade is one piece now, hilt to point. It was always one piece to whatever it hit.",
+        "area": [
+          "performance",
+          "weapons"
+        ]
+      },
+      {
+        "tag": "tech",
+        "text": "Your hand is one bone now, as far as the dungeon's arithmetic is concerned. It moves faster for it.",
+        "area": [
+          "performance"
+        ]
+      },
+      {
+        "tag": "tech",
+        "text": "Torchlight can be learned by heart now. Add ?bake=1 and the walls finally keep it where it belongs.",
         "area": [
           "atmosphere"
         ]
@@ -326,19 +251,58 @@ export const GENERATED_PATCHLOG = [
     ]
   },
   {
-    "version": "Build 52",
-    "date": "2026-08-17",
+    "version": "Build 59",
+    "date": "2026-11-21",
     "entries": [
       {
-        "tag": "add",
-        "text": "The dark keeps its shape but not its secrets: through a black doorway you still see the fires, the glyphs, and whatever is looking back.",
+        "tag": "fix",
+        "text": "An old lantern no longer burns a newer ledger, and the button that promised to keep your progress now admits it only keeps your name.",
         "area": [
+          "ui",
+          "tech"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "Build 58",
+    "date": "2026-09-08",
+    "entries": [
+      {
+        "tag": "tune",
+        "text": "Stairs pitch like cut stone now, and the cornice stops glowing in the dark it is supposed to be swallowed by.",
+        "area": [
+          "level",
           "atmosphere"
         ]
       },
       {
+        "tag": "fix",
+        "text": "The walls of a stairwell come down with the stairs. The black wedge halfway along was a metre of wall standing above its own ceiling.",
+        "area": [
+          "level",
+          "atmosphere"
+        ]
+      },
+      {
+        "tag": "tech",
+        "text": "Every creature wears the same shader now, and the fog no longer forgets the things you dropped.",
+        "area": [
+          "atmosphere",
+          "tech"
+        ]
+      },
+      {
         "tag": "add",
-        "text": "The dark keeps to the doorways now. Lean in and it gives way; step through and it closes behind you.",
+        "text": "Some passages are staircases now, and some hide a flight halfway down. The ceiling comes with you either way.",
+        "area": [
+          "level",
+          "atmosphere"
+        ]
+      },
+      {
+        "tag": "fix",
+        "text": "Fires now dim behind what stands in front of them instead of blinking out. Lean left, lean right; the flame stops having opinions.",
         "area": [
           "atmosphere",
           "level"
@@ -346,23 +310,39 @@ export const GENERATED_PATCHLOG = [
       },
       {
         "tag": "fix",
-        "text": "The floor is one stone from room to corridor, and the lintel stopped arguing with the ceiling behind it.",
+        "text": "Torchlight stops blinking when you shift your weight. A chest was claiming to stand in front of a flame two metres over its head.",
         "area": [
-          "level",
-          "atmosphere"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "The floor runs unbroken through every doorway now, and the corners of a turning passage are whole.",
-        "area": [
-          "level",
-          "atmosphere"
+          "atmosphere",
+          "level"
         ]
       },
       {
         "tag": "tune",
-        "text": "The descent is back — floors fall away beneath you again, and every corridor now stops exactly where its doorway is.",
+        "text": "The bonded corner stones are gone. The walls meet the way they used to.",
+        "area": [
+          "level",
+          "atmosphere"
+        ]
+      },
+      {
+        "tag": "tech",
+        "text": "Every glow, veil and spark in the deep is now one of seven kinds. It used to be ninety-three.",
+        "area": [
+          "atmosphere",
+          "tech"
+        ]
+      },
+      {
+        "tag": "tech",
+        "text": "The dungeon compiles one shader per kind of thing now, not one per rat that walks past.",
+        "area": [
+          "tech",
+          "atmosphere"
+        ]
+      },
+      {
+        "tag": "fix",
+        "text": "Stairwell ceilings rake with the stair instead of folding twice on the way down. The dark above them stops buckling.",
         "area": [
           "level",
           "atmosphere"
@@ -370,34 +350,74 @@ export const GENERATED_PATCHLOG = [
       },
       {
         "tag": "fix",
-        "text": "Doorways are the height of what is behind them. The dungeon stopped showing you the void over its own thresholds.",
+        "text": "The shimmer at every doorway is gone. Two walls were standing in the same stone; one of them has been persuaded to leave.",
         "area": [
           "level",
+          "atmosphere"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "Build 57",
+    "date": "2026-09-07",
+    "entries": [
+      {
+        "tag": "fix",
+        "text": "The stone over a doorway stays stone. Only the ceiling is allowed to stop existing.",
+        "area": [
+          "atmosphere",
+          "level"
+        ]
+      },
+      {
+        "tag": "fix",
+        "text": "Sparks now belong to their fire. If you can see one you can see the other.",
+        "area": [
           "atmosphere"
         ]
       },
       {
         "tag": "fix",
-        "text": "Doorways are exactly as wide as the passage behind them, and the dungeon stopped quietly stacking a second garrison on top of its ambushes.",
+        "text": "The sparks stop blinking in and out on the threshold. They live where their fire's light lives.",
         "area": [
-          "level",
-          "combat"
+          "atmosphere"
+        ]
+      },
+      {
+        "tag": "fix",
+        "text": "A doorway shows you eyes and fire now, not the sparks around them.",
+        "area": [
+          "atmosphere"
+        ]
+      },
+      {
+        "tag": "fix",
+        "text": "The dark overhead is finally dark, and the sparks stay in the room they belong to.",
+        "area": [
+          "atmosphere"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "Build 56",
+    "date": "2026-08-21",
+    "entries": [
+      {
+        "tag": "tech",
+        "text": "Half the dungeon's shaders were the same shader wearing a different name. It compiles each of them once now.",
+        "area": [
+          "atmosphere",
+          "tech"
         ]
       },
       {
         "tag": "tune",
-        "text": "The dungeon counts its own dead weight now — shallow floors carry a real fight, and the deep ones stop drowning you.",
+        "text": "The corners of rooms have worn round. The stone remembers being cut; it does not look it any more.",
         "area": [
-          "level",
-          "combat"
-        ]
-      },
-      {
-        "tag": "fix",
-        "text": "Every corridor now arrives where a wall agreed to let it in, and the boss finally has a hall wide enough to be circled in.",
-        "area": [
-          "level",
-          "atmosphere"
+          "atmosphere",
+          "level"
         ]
       }
     ]
